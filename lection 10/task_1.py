@@ -14,6 +14,21 @@
 # iuy qnikkgxvxfxtxv
 
 import random
+import string
 
 
 # Здесь пишем код
+
+def generate_random_name():
+    letters_list = list(string.ascii_lowercase)  # Получаю список латинских символов (прописных)
+    words = []
+    for el in range(2):
+        length_word = random.randint(1, 15)
+        random.shuffle(letters_list)
+        word = ''
+        for i in range(length_word):
+            word += letters_list[i]
+        words.append(word)
+    print(words[0] + ' ' + words[1])
+
+generate_random_name()

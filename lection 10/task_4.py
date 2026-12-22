@@ -4,3 +4,16 @@
 
 import pytest
 
+
+@pytest.mark.usefixtures('class_time')
+class Test:
+    def test_1(self):
+        pass
+
+    @pytest.mark.usefixtures('test_time')
+    def test_2(self):
+        pass
+
+    @pytest.mark.usefixtures('test_time')
+    def test_3(self, a=2, b=4):
+        assert a + b == 6

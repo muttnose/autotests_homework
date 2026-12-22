@@ -6,6 +6,7 @@ import pytest
 
 
 @pytest.mark.id_check(1, 2, 3)
-def test():
+def test(request):
     # Здесь пишем код
-    pass
+    element = request.node.get_closest_marker("id_check")
+    print(*element.args, sep=', ')
